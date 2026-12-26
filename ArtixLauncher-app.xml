@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://ns.adobe.com/air/application/51.3">
+  <id>com.artix.mobilelauncher</id>
+  <versionNumber>1.0.0</versionNumber>
+  <versionLabel>1.0.0</versionLabel>
+  <filename>ArtixLauncher</filename>
+  <name>Artix Launcher</name>
+  <description>Native iOS Artix Game Launcher with touch controls, virtual analog joystick, and customizable HUD.</description>
+  <copyright>Community Open-Source Client</copyright>
+
+  <initialWindow>
+    <content>ArtixLauncher.swf</content>
+    <title>Artix Mobile Launcher</title>
+    <systemChrome>standard</systemChrome>
+    <transparent>false</transparent>
+    <visible>true</visible>
+    <fullScreen>true</fullScreen>
+    <aspectRatio>landscape</aspectRatio>
+    <autoOrients>true</autoOrients>
+    <renderMode>auto</renderMode>
+    <width>960</width>
+    <height>550</height>
+    <maximizable>true</maximizable>
+    <minimizable>true</minimizable>
+    <resizable>true</resizable>
+    <softKeyboardBehavior>pan</softKeyboardBehavior>
+  </initialWindow>
+
+  <icon>
+    <image16x16>icons/icon-16.png</image16x16>
+    <image29x29>icons/icon-29.png</image29x29>
+    <image32x32>icons/icon-32.png</image32x32>
+    <image36x36>icons/icon-36.png</image36x36>
+    <image40x40>icons/icon-40.png</image40x40>
+    <image48x48>icons/icon-48.png</image48x48>
+    <image50x50>icons/icon-50.png</image50x50>
+    <image57x57>icons/icon-57.png</image57x57>
+    <image58x58>icons/icon-58.png</image58x58>
+    <image60x60>icons/icon-60.png</image60x60>
+    <image72x72>icons/icon-72.png</image72x72>
+    <image76x76>icons/icon-76.png</image76x76>
+    <image80x80>icons/icon-80.png</image80x80>
+    <image87x87>icons/icon-87.png</image87x87>
+    <image96x96>icons/icon-96.png</image96x96>
+    <image100x100>icons/icon-100.png</image100x100>
+    <image114x114>icons/icon-114.png</image114x114>
+    <image120x120>icons/icon-120.png</image120x120>
+    <image128x128>icons/icon-128.png</image128x128>
+    <image144x144>icons/icon-144.png</image144x144>
+    <image152x152>icons/icon-152.png</image152x152>
+    <image167x167>icons/icon-167.png</image167x167>
+    <image180x180>icons/icon-180.png</image180x180>
+    <image192x192>icons/icon-192.png</image192x192>
+    <image1024x1024>icons/icon-1024.png</image1024x1024>
+  </icon>
+
+  <customUpdateUI>false</customUpdateUI>
+  <allowBrowserInvocation>false</allowBrowserInvocation>
+
+  <iPhone>
+    <InfoAdditions><![CDATA[
+      <key>MinimumOSVersion</key>
+      <string>12.0</string>
+      <key>UIDeviceFamily</key>
+      <array>
+        <string>1</string>
+        <string>2</string>
+      </array>
+      <key>UIRequiresFullScreen</key>
+      <true/>
+      <key>UIStatusBarHidden</key>
+      <true/>
+      <key>UIViewControllerBasedStatusBarAppearance</key>
+      <false/>
+      <key>LSApplicationQueriesSchemes</key>
+      <array>
+        <string>aq3d</string>
+      </array>
+      <key>NSAppTransportSecurity</key>
+      <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+          <key>aq.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+          <key>artix.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+          <key>aqworlds.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+          <key>battleon.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+          <key>dragonfable.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+          <key>mechquest.com</key>
+          <dict>
+            <key>NSIncludesSubdomains</key><true/>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+          </dict>
+        </dict>
+      </dict>
+    ]]></InfoAdditions>
+    <requestedDisplayResolution>high</requestedDisplayResolution>
+  </iPhone>
+
+  <supportedLanguages>en</supportedLanguages>
+</application>

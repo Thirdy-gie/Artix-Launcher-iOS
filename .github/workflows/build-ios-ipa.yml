@@ -1,0 +1,122 @@
+name: Build Native iOS IPA & Desktop Launcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Also publish a GitHub Release with the IPA & Windows zip"
+        type: boolean
+        default: false
+      release_tag:
+        description: "Release tag (e.g. v1.0.0)"
+        type: string
+        default: "v1.0.0"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    name: Build iOS arm64 IPA (Sideloadly / AltStore Ready)
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    env:
+      AIR_SDK_DIR: ${{ github.workspace }}/.air-sdk
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate native iOS icons (if missing)
+        run: |
+          if [ ! -f assets/icons/icon-1024.png ]; then
+            node scripts/generate-icons.mjs assets/icons
+          fi
+
+      - name: Download HARMAN AIR SDK 51.3.4.2 (macOS)
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 \
+            'https://airsdk.wxlift.com/api/versions/51.3.4.2/sdks/AIRSDK_MacOS.zip?license=accepted' \
+            --output "$RUNNER_TEMP/air-sdk.zip"
+          mkdir -p "$AIR_SDK_DIR"
+          unzip -q "$RUNNER_TEMP/air-sdk.zip" -d "$AIR_SDK_DIR"
+          cp adt.cfg "$AIR_SDK_DIR/lib/adt.cfg"
+
+      - name: Compile SWF & Package arm64 iOS IPA
+        run: python3 scripts/build-ipa.py --sdk "$AIR_SDK_DIR"
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtixMobileLauncher-iOS-IPA
+          path: |
+            dist/*.ipa
+            dist/SHA256SUMS.txt
+          retention-days: 30
+
+  build-windows-preview:
+    name: Build Windows Desktop Preview Bundle
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup AIR SDK 51.3
+        uses: joshtynjala/setup-adobe-air-action@v2
+        with:
+          air-version: "51.3.1"
+          accept-license: yes
+
+      - name: Compile & Package Windows x64 Bundle
+        shell: pwsh
+        run: |
+          $sdk = Split-Path -Parent (Split-Path -Parent (Get-Command adt).Source)
+          .\scripts\build-desktop.ps1 -AirSdkPath $sdk -PackageDesktop
+          Compress-Archive -Path dist\ArtixMobileLauncher-Windows -DestinationPath dist\ArtixMobileLauncher-Windows-x64.zip -Force
+
+      - name: Upload Windows Preview Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtixMobileLauncher-Windows-x64
+          path: dist/ArtixMobileLauncher-Windows-x64.zip
+          retention-days: 30
+
+  publish-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+    needs: [build-ios-ipa, build-windows-preview]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Artix Mobile Launcher ${{ inputs.release_tag }}
+          files: |
+            release-assets/*.ipa
+            release-assets/*.zip
+            release-assets/SHA256SUMS.txt

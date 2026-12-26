@@ -1,0 +1,10 @@
+build/
+dist/
+.air-sdk/
+*.ipa
+*.swf
+*.airi
+*.p12
+*.mobileprovision
+.DS_Store
+Thumbs.db

@@ -66,12 +66,6 @@
         <string>1</string>
         <string>2</string>
       </array>
-      <key>UIRequiresFullScreen</key>
-      <true/>
-      <key>UIStatusBarHidden</key>
-      <true/>
-      <key>UIViewControllerBasedStatusBarAppearance</key>
-      <false/>
       <key>LSApplicationQueriesSchemes</key>
       <array>
         <string>aq3d</string>
